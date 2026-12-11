@@ -10,6 +10,13 @@
     ],
     "rewrites": [
       {
+        "source": "/whatsapp",
+        "function": {
+          "functionId": "whatsapp",
+          "region": "europe-west6"
+        }
+      },
+      {
         "source": "/mcp",
         "function": {
           "functionId": "mcp",

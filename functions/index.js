@@ -123,3 +123,4 @@ export const newTask = onDocumentCreated(
 export { suggestIdeas } from './ideas.js';
 export { chat } from './chat.js';
 export { mcp } from './mcp.js';
+export { whatsapp, whatsappReply } from './whatsapp.js';

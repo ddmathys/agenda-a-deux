@@ -195,7 +195,7 @@ const INSTRUCTIONS = 'Agenda à deux est l’agenda partagé d’un couple (Suis
   + 'Ne jamais inventer de rendez-vous : toujours lire avec les outils.';
 
 /** Agenda du foyer de la personne connectée. */
-async function loadContext(uid) {
+export async function loadContext(uid) {
   const u = await db().collection('users').doc(uid).get();
   const hid = u.get('hid');
   if (!hid) return null;
@@ -220,13 +220,14 @@ async function loadContext(uid) {
 
 const textResult = (r) => ({ content: [{ type: 'text', text: r.text }], isError: !r.ok });
 
-async function callTool(name, a, uid) {
+/** Exécute un outil pour la personne uid (source : 'mcp' ou 'whatsapp', notée sur les fiches créées). */
+export async function callTool(name, a, uid, source = 'mcp') {
   if (!TOOLS.some((t) => t.name === name)) return { content: [{ type: 'text', text: `Outil inconnu : ${name}` }], isError: true };
   const ctx = await loadContext(uid);
   if (!ctx) {
     return textResult({ ok: false, text: 'Ce compte n’a pas encore d’agenda : ouvre d’abord https://agenda-a-deux-dm.web.app pour créer votre agenda ou rejoindre celui de ta moitié, avec le même compte.' });
   }
-  const meta = { createdBy: uid, createdAt: FieldValue.serverTimestamp(), source: 'mcp' };
+  const meta = { createdBy: uid, createdAt: FieldValue.serverTimestamp(), source };
   switch (name) {
     case 'agenda_voir':
       return textResult({ ok: true, text: viewAgenda(a, ctx) });

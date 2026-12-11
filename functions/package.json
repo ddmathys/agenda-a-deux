@@ -4,7 +4,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/mcp.test.js",
+    "test": "node --test test/mcp.test.js test/whatsapp.test.js",
     "test:e2e": "cd .. && firebase emulators:exec --only auth,firestore --project demo-agenda \"node functions/test/e2e.mjs\""
   },
   "engines": { "node": "22" },
