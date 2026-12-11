@@ -10,6 +10,55 @@
     ],
     "rewrites": [
       {
+        "source": "/mcp",
+        "function": {
+          "functionId": "mcp",
+          "region": "europe-west6"
+        }
+      },
+      {
+        "source": "/mcp/**",
+        "function": {
+          "functionId": "mcp",
+          "region": "europe-west6"
+        }
+      },
+      {
+        "source": "/.well-known/oauth-protected-resource",
+        "function": {
+          "functionId": "mcp",
+          "region": "europe-west6"
+        }
+      },
+      {
+        "source": "/.well-known/oauth-protected-resource/**",
+        "function": {
+          "functionId": "mcp",
+          "region": "europe-west6"
+        }
+      },
+      {
+        "source": "/.well-known/oauth-authorization-server",
+        "function": {
+          "functionId": "mcp",
+          "region": "europe-west6"
+        }
+      },
+      {
+        "source": "/.well-known/oauth-authorization-server/**",
+        "function": {
+          "functionId": "mcp",
+          "region": "europe-west6"
+        }
+      },
+      {
+        "source": "/.well-known/openid-configuration",
+        "function": {
+          "functionId": "mcp",
+          "region": "europe-west6"
+        }
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
@@ -45,9 +94,18 @@
       {
         "source": "/agenda-a-deux.apk",
         "headers": [
-          { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
-          { "key": "Content-Disposition", "value": "attachment; filename=\"agenda-a-deux.apk\"" },
-          { "key": "Cache-Control", "value": "no-cache" }
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.android.package-archive"
+          },
+          {
+            "key": "Content-Disposition",
+            "value": "attachment; filename=\"agenda-a-deux.apk\""
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
         ]
       },
       {
@@ -69,8 +127,20 @@
       "ignore": [
         "node_modules",
         ".git",
-        "*.log"
+        "*.log",
+        "test/**"
       ]
     }
-  ]
+  ],
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
 }
